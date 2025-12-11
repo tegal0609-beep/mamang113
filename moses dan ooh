@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# =======================================================
+# Skenario: Menginisialisasi Proyek Lokal dan Membuat Commit Pertama
+# =======================================================
+
+echo "--- 1. Konfigurasi Identitas Git ---"
+# Perintah konfigurasi yang Anda pilih dan pasangannya:
+# Atur nama pengguna (penting untuk commit history)
+git config --global user.name "Pengguna Saya"
+echo "-> Nama pengguna global diatur."
+
+# Atur email (digunakan untuk otentikasi dan identifikasi di GitHub)
+git config --global user.email "pengguna.saya@contoh.com"
+echo "-> Email global diatur."
+
+echo ""
+echo "--- 2. Inisialisasi Repositori ---"
+# Membuat folder proyek
+mkdir proyek-baru-saya
+cd proyek-baru-saya
+
+# Menginisialisasi repositori Git di folder ini
+git init
+echo "-> Repositori Git telah diinisialisasi di folder 'proyek-baru-saya'."
+
+echo ""
+echo "--- 3. Membuat File dan Menambahkannya ke Staging Area ---"
+# Membuat file sederhana (simulasi kode)
+echo "Halo, dunia Git!" > index.html
+echo "Ini adalah file utama untuk demo." >> index.html
+
+# Menambahkan file ke Staging Area (Siap untuk di-commit)
+git add index.html
+echo "-> File 'index.html' telah ditambahkan ke staging area."
+
+echo ""
+echo "--- 4. Melakukan Commit Pertama ---"
+# Merekam perubahan yang di-stage ke dalam riwayat Git
+git commit -m "feat: inisialisasi proyek dan tambahkan index.html"
+echo "-> Commit pertama berhasil dibuat."
+
+echo ""
+echo "--- 5. Melihat Riwayat Commit ---"
+# Memeriksa log untuk memverifikasi commit
+git log --oneline --max-count=1
+
+# Catatan: Untuk menghubungkan ke GitHub, Anda akan menggunakan perintah 'git remote add origin' dan 'git push' (seperti yang ada di Canvas Anda).
